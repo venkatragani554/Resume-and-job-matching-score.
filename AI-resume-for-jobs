@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>AI Resume Analyzer</h1>
+        <p>Analyze your resume and discover your job compatibility.</p>
+    </header>
+
+    <main class="card">
+
+        <h2>Check Your Job Matching Score</h2>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label>Upload Your Resume (PDF)</label>
+
+            <input type="file"
+                   name="resume"
+                   accept=".pdf"
+                   required>
+
+            <label>Enter Job Description</label>
+
+            <textarea name="job_description"
+                      rows="8"
+                      placeholder="Paste the job description here..."
+                      required></textarea>
+
+            <button type="submit">
+                Analyze My Resume
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if result %}
+
+        <section class="results">
+
+            <h2>Resume Analysis Results</h2>
+
+            <div class="score">
+                <h3>{{ result.score }}%</h3>
+                <p>Overall Job Matching Score</p>
+            </div>
+
+            <div class="score-details">
+                <p>
+                    Text similarity:
+                    <strong>{{ result.similarity }}%</strong>
+                </p>
+
+                <p>
+                    Skill matching:
+                    <strong>{{ result.skill_score }}%</strong>
+                </p>
+            </div>
+
+            <h3>Matched Skills</h3>
+
+            <div class="skills">
+                {% for skill in result.matched_skills %}
+                    <span class="matched">{{ skill }}</span>
+                {% else %}
+                    <p>No matching skills identified.</p>
+                {% endfor %}
+            </div>
+
+            <h3>Missing Skills</h3>
+
+            <div class="skills">
+                {% for skill in result.missing_skills %}
+                    <span class="missing">{{ skill }}</span>
+                {% else %}
+                    <p>No missing skills identified.</p>
+                {% endfor %}
+            </div>
+
+            <h3>Resume Improvement Suggestions</h3>
+
+            <ul>
+                {% for suggestion in result.suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>AI Resume Analyzer | Python + NLP + Machine Learning</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
